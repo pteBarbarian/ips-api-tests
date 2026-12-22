@@ -58,3 +58,13 @@ class Alert(BaseModel):
     message: str = ""
     action_message: str = ""
     timestamp: datetime | MISSING = MISSING
+
+
+class ValidationIssue(BaseModel):
+    loc: list[str | int]
+    msg: str
+    type: str
+
+
+class HTTPValidationError(BaseModel):
+    detail: list[ValidationIssue] | MISSING = MISSING

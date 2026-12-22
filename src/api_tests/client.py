@@ -45,3 +45,7 @@ class PumpsClient:
     @allure.step("DELETE /alerts/all — помпа {pump_id}")
     def delete_all_alerts(self, pump_id: str) -> Response:
         return self._request(HTTPMethod.DELETE, pump_id, "alerts/all")
+
+    @allure.step("POST /alerts/all без тела — помпа {pump_id}")
+    def post_all_alerts(self, pump_id: str) -> Response:
+        return self._request(HTTPMethod.POST, pump_id, "alerts/all")

@@ -1,8 +1,11 @@
+import re
+from http import HTTPMethod
+
 import allure
 import pytest
 
-from api_tests.checks import read_alerts
-from api_tests.models import Alert, AlertLevel
+from api_tests.checks import check_http, read_alerts
+from api_tests.models import Alert, AlertLevel, HTTPValidationError
 
 pytestmark = [pytest.mark.integration, allure.feature("Pumps"), allure.story("Оповещения")]
 
@@ -62,3 +65,80 @@ def test_clear_empty_list(api_client, pump_id):
     after = read_alerts(api_client.get_alerts(pump_id))
     assert result == [], f"{pump_id}: при очистке пустого списка получено {result}"
     assert after == [], f"{pump_id}: после очистки появились {after}"
+
+
+@allure.title("GET /alerts — время каждого оповещения содержит Z или смещение UTC")
+def test_alert_timestamps_have_offset(api_client, pump_id, two_alerts):
+    response = api_client.get_alerts(pump_id)
+    alerts = read_alerts(response)
+    assert alerts, f"{pump_id}: нет данных для проверки времени"
+    raw = response.json()
+    allure.attach(response.text, "Исходный ответ GET /alerts", allure.attachment_type.JSON)
+    invalid = {
+        index: row.get("timestamp") for index, row in enumerate(raw)
+        if not re.search(r"(?:[Zz]|[+-]\d{2}:\d{2})$", row.get("timestamp", ""))
+    }
+    assert not invalid, (
+        f"{pump_id}: в timestamp нет смещения UTC по RFC 3339. "
+        f"Индекс и исходное значение: {invalid}"
+    )
+
+
+def ordered(alerts: list[Alert]) -> list[Alert]:
+    # В подготовленной паре уровни различны, порядок выдачи API не определён.
+    return sorted(alerts, key=lambda a: a.level)
+
+
+@pytest.mark.parametrize(
+    "payload, location",
+    [
+        pytest.param(None, ["body"], id="missing-body"),
+        pytest.param({"level": "not-a-valid-alert-level"}, ["body", "level"], id="invalid-level"),
+        pytest.param(
+            {"level": AlertLevel.WARNING, "timestamp": "not-a-date-time"},
+            ["body", "timestamp"], id="invalid-time-with-level",
+        ),
+        pytest.param(
+            {"timestamp": "not-a-date-time"}, ["body", "timestamp"], id="invalid-time-without-level",
+        ),
+    ],
+)
+@allure.title("DELETE /alerts — ошибка 422 в {location}, тело {payload}")
+def test_delete_alert_rejects_invalid_values(
+    api_client, pump_id, alerts_before_change, payload, location
+):
+    response = api_client.delete_alert(pump_id, payload)
+    allure.attach(
+        f"DELETE {response.url}\nТело: {payload}\nHTTP {response.status_code}\n{response.text}",
+        "Проверка входных данных", allure.attachment_type.TEXT,
+    )
+    after = read_alerts(api_client.get_alerts(pump_id))
+    assert ordered(after) == ordered(alerts_before_change), (
+        f"{pump_id}: DELETE {payload} изменил список {alerts_before_change} на {after}"
+    )
+    check_http(response, 422)
+    error = HTTPValidationError.model_validate_json(response.content)
+    assert "detail" in error.model_fields_set, f"{pump_id}: нет detail для {payload}: {response.text}"
+    locations = [issue.loc for issue in error.detail]
+    assert location in locations, f"{pump_id}: для {payload} ожидалось {location}, получено {locations}"
+
+
+@allure.title("POST /alerts/all — 405, разрешён DELETE, оба оповещения сохранены")
+def test_post_all_alerts_not_allowed(api_client, pump_id, alerts_before_change):
+    response = api_client.post_all_alerts(pump_id)
+    allow = response.headers.get("Allow", "")
+    allure.attach(
+        f"POST {response.url} (без тела)\nHTTP {response.status_code}\nAllow: {allow}\n{response.text}",
+        "Запрос и ответ", allure.attachment_type.TEXT,
+    )
+    check_http(response, 405)
+    assert {item.strip() for item in allow.split(",")} == {HTTPMethod.DELETE}, (
+        f"{pump_id}: ожидался Allow: DELETE, получено {allow!r}"
+    )
+    assert response.json().get("detail") == "Method Not Allowed", (
+        f"{pump_id}: неожиданное описание ошибки 405: {response.text}"
+    )
+    after = read_alerts(api_client.get_alerts(pump_id))
+    assert ordered(after) == ordered(alerts_before_change), (
+        f"{pump_id}: POST изменил список {alerts_before_change} на {after}"
+    )
