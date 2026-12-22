@@ -4,6 +4,8 @@ from urllib.parse import quote
 import allure
 from requests import Response, Session
 
+from api_tests.models import Telemetry
+
 
 class PumpsClient:
     def __init__(self, base_url="https://ips.alexgallax-edu.ru", timeout=20, session=None):
@@ -26,3 +28,7 @@ class PumpsClient:
     @allure.step("GET /status — помпа {pump_id}")
     def get_status(self, pump_id: str) -> Response:
         return self._request(HTTPMethod.GET, pump_id, "status")
+
+    @allure.step("POST /telemetry — помпа {pump_id}, данные {data}")
+    def send_telemetry(self, pump_id: str, data: Telemetry) -> Response:
+        return self._request(HTTPMethod.POST, pump_id, "telemetry", data.model_dump(mode="json"))

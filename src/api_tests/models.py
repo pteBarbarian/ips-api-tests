@@ -1,3 +1,4 @@
+from datetime import datetime
 from enum import StrEnum
 
 from pydantic import BaseModel, ConfigDict
@@ -38,3 +39,9 @@ class PumpStatus(BaseModel):
     message: str | None = None
     action_message: str | None = None
     alerts_count: int = 0
+
+
+class Telemetry(BaseModel):
+    glucose_value: float
+    glucose_unit: str
+    timestamp: datetime
