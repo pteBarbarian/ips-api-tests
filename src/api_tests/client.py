@@ -4,7 +4,7 @@ from urllib.parse import quote
 import allure
 from requests import Response, Session
 
-from api_tests.models import Telemetry
+from api_tests.models import Alert, Telemetry
 
 
 class PumpsClient:
@@ -32,3 +32,16 @@ class PumpsClient:
     @allure.step("POST /telemetry — помпа {pump_id}, данные {data}")
     def send_telemetry(self, pump_id: str, data: Telemetry) -> Response:
         return self._request(HTTPMethod.POST, pump_id, "telemetry", data.model_dump(mode="json"))
+
+    @allure.step("GET /alerts — помпа {pump_id}")
+    def get_alerts(self, pump_id: str) -> Response:
+        return self._request(HTTPMethod.GET, pump_id, "alerts")
+
+    @allure.step("DELETE /alerts — помпа {pump_id}, оповещение {alert}")
+    def delete_alert(self, pump_id: str, alert: Alert | dict | None) -> Response:
+        payload = alert.model_dump(mode="json", exclude_unset=True) if isinstance(alert, Alert) else alert
+        return self._request(HTTPMethod.DELETE, pump_id, "alerts", payload)
+
+    @allure.step("DELETE /alerts/all — помпа {pump_id}")
+    def delete_all_alerts(self, pump_id: str) -> Response:
+        return self._request(HTTPMethod.DELETE, pump_id, "alerts/all")

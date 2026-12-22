@@ -2,6 +2,7 @@ from datetime import datetime
 from enum import StrEnum
 
 from pydantic import BaseModel, ConfigDict
+from pydantic.experimental.missing_sentinel import MISSING
 
 
 class AlertLevel(StrEnum):
@@ -45,3 +46,15 @@ class Telemetry(BaseModel):
     glucose_value: float
     glucose_unit: str
     timestamp: datetime
+
+
+class Alert(BaseModel):
+    # У AlertRequest и AlertResponse совпадают поля. Пропущенный ключ допустим,
+    # а явный null для level и timestamp в схеме не предусмотрен.
+    model_config = ConfigDict(strict=True)
+
+    level: AlertLevel | MISSING = MISSING
+    level_str: str = ""
+    message: str = ""
+    action_message: str = ""
+    timestamp: datetime | MISSING = MISSING

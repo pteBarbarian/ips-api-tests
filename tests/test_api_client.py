@@ -43,3 +43,13 @@ def test_api_client_rejects_blank_pump_id(pump_id):
 
     with pytest.raises(ValueError, match="pump_id must be a non-empty string"):
         client.get_status(pump_id)
+
+
+@allure.title("Клиент кодирует ID со слешем как один сегмент URL")
+def test_api_client_url_encodes_pump_id_as_one_path_segment():
+    session = FakeSession()
+    client = PumpsClient("https://example.test", session=session)
+
+    client.get_alerts("pump/one")
+
+    assert session.calls[0]["url"].endswith("/api/v1/pumps/pump%2Fone/alerts")
