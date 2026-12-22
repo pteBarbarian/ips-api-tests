@@ -1,0 +1,1160 @@
+{
+    "openapi": "3.1.0",
+    "info": {
+        "title": "Insulin Pump Simulator",
+        "version": "0.1.0"
+    },
+    "paths": {
+        "/api/v1/pumps/{pump_id}/status": {
+            "get": {
+                "tags": [
+                    "Pumps"
+                ],
+                "summary": "Api Pump Get Status",
+                "operationId": "api_pump_get_status_api_v1_pumps__pump_id__status_get",
+                "parameters": [
+                    {
+                        "name": "pump_id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "title": "Pump Id"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/PumpStateResponse"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/v1/pumps/{pump_id}/alerts": {
+            "get": {
+                "tags": [
+                    "Pumps"
+                ],
+                "summary": "Api Pump Get Alerts",
+                "operationId": "api_pump_get_alerts_api_v1_pumps__pump_id__alerts_get",
+                "parameters": [
+                    {
+                        "name": "pump_id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "title": "Pump Id"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/AlertResponse"
+                                    },
+                                    "title": "Response Api Pump Get Alerts Api V1 Pumps  Pump Id  Alerts Get"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "delete": {
+                "tags": [
+                    "Pumps"
+                ],
+                "summary": "Api Pump Delete Alert",
+                "operationId": "api_pump_delete_alert_api_v1_pumps__pump_id__alerts_delete",
+                "parameters": [
+                    {
+                        "name": "pump_id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "title": "Pump Id"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/AlertRequest"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/AlertResponse"
+                                    },
+                                    "title": "Response Api Pump Delete Alert Api V1 Pumps  Pump Id  Alerts Delete"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/v1/pumps/{pump_id}/alerts/all": {
+            "delete": {
+                "tags": [
+                    "Pumps"
+                ],
+                "summary": "Api Pump Delete All Alerts",
+                "operationId": "api_pump_delete_all_alerts_api_v1_pumps__pump_id__alerts_all_delete",
+                "parameters": [
+                    {
+                        "name": "pump_id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "title": "Pump Id"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/AlertResponse"
+                                    },
+                                    "title": "Response Api Pump Delete All Alerts Api V1 Pumps  Pump Id  Alerts All Delete"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/v1/pumps/{pump_id}/bolus/deliver": {
+            "post": {
+                "tags": [
+                    "Pumps"
+                ],
+                "summary": "Api Pump Bolus Deliver",
+                "operationId": "api_pump_bolus_deliver_api_v1_pumps__pump_id__bolus_deliver_post",
+                "parameters": [
+                    {
+                        "name": "pump_id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "title": "Pump Id"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/BolusDeliverResponse"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/v1/pumps/{pump_id}/block/reset": {
+            "post": {
+                "tags": [
+                    "Pumps"
+                ],
+                "summary": "Api Pump Reset Block",
+                "operationId": "api_pump_reset_block_api_v1_pumps__pump_id__block_reset_post",
+                "parameters": [
+                    {
+                        "name": "pump_id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "title": "Pump Id"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ResetBlockResponse"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/v1/pumps/{pump_id}/telemetry": {
+            "get": {
+                "tags": [
+                    "Telemetry"
+                ],
+                "summary": "Api Pump Get Telemetry",
+                "operationId": "api_pump_get_telemetry_api_v1_pumps__pump_id__telemetry_get",
+                "parameters": [
+                    {
+                        "name": "pump_id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "title": "Pump Id"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/TelemetryResponse"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "post": {
+                "tags": [
+                    "Telemetry"
+                ],
+                "summary": "Api Pump Receive Telemetry",
+                "operationId": "api_pump_receive_telemetry_api_v1_pumps__pump_id__telemetry_post",
+                "parameters": [
+                    {
+                        "name": "pump_id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "title": "Pump Id"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/TelemetryRequest"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/v1/pumps/{pump_id}/scenarios": {
+            "get": {
+                "tags": [
+                    "Telemetry Scenarios"
+                ],
+                "summary": "Api Get All Scenarios",
+                "operationId": "api_get_all_scenarios_api_v1_pumps__pump_id__scenarios_get",
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "items": {
+                                        "$ref": "#/components/schemas/ScenarioResponse"
+                                    },
+                                    "type": "array",
+                                    "title": "Response Api Get All Scenarios Api V1 Pumps  Pump Id  Scenarios Get"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/v1/pumps/{pump_id}/scenario/current": {
+            "get": {
+                "tags": [
+                    "Telemetry Scenarios"
+                ],
+                "summary": "Api Get Current Scenario",
+                "operationId": "api_get_current_scenario_api_v1_pumps__pump_id__scenario_current_get",
+                "parameters": [
+                    {
+                        "name": "pump_id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "title": "Pump Id"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ScenarioResponse"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/v1/pumps/{pump_id}/scenarios/{scenario_name}": {
+            "post": {
+                "tags": [
+                    "Telemetry Scenarios"
+                ],
+                "summary": "Api Start Scenario",
+                "operationId": "api_start_scenario_api_v1_pumps__pump_id__scenarios__scenario_name__post",
+                "parameters": [
+                    {
+                        "name": "pump_id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "title": "Pump Id"
+                        }
+                    },
+                    {
+                        "name": "scenario_name",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "title": "Scenario Name"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/StartScenarioResponse"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/v1/pumps/{pump_id}/scenario/stop": {
+            "post": {
+                "tags": [
+                    "Telemetry Scenarios"
+                ],
+                "summary": "Api Stop Scenario",
+                "operationId": "api_stop_scenario_api_v1_pumps__pump_id__scenario_stop_post",
+                "parameters": [
+                    {
+                        "name": "pump_id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "title": "Pump Id"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/StopScenarioResponse"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/v1/pumps/{pump_id}/settings": {
+            "get": {
+                "tags": [
+                    "Settings"
+                ],
+                "summary": "Api Pump Get Settings",
+                "operationId": "api_pump_get_settings_api_v1_pumps__pump_id__settings_get",
+                "parameters": [
+                    {
+                        "name": "pump_id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "title": "Pump Id"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/SettingsResponse"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "post": {
+                "tags": [
+                    "Settings"
+                ],
+                "summary": "Api Pump Update Settings",
+                "operationId": "api_pump_update_settings_api_v1_pumps__pump_id__settings_post",
+                "parameters": [
+                    {
+                        "name": "pump_id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "title": "Pump Id"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/SettingsRequest"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/SettingsResponse"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "components": {
+        "schemas": {
+            "AlertLevel": {
+                "type": "string",
+                "enum": [
+                    "off",
+                    "notification",
+                    "warning",
+                    "critical"
+                ],
+                "title": "AlertLevel"
+            },
+            "AlertRequest": {
+                "properties": {
+                    "level": {
+                        "$ref": "#/components/schemas/AlertLevel"
+                    },
+                    "level_str": {
+                        "type": "string",
+                        "title": "Level Str",
+                        "default": ""
+                    },
+                    "message": {
+                        "type": "string",
+                        "title": "Message",
+                        "default": ""
+                    },
+                    "action_message": {
+                        "type": "string",
+                        "title": "Action Message",
+                        "default": ""
+                    },
+                    "timestamp": {
+                        "type": "string",
+                        "format": "date-time",
+                        "title": "Timestamp"
+                    }
+                },
+                "type": "object",
+                "title": "AlertRequest"
+            },
+            "AlertResponse": {
+                "properties": {
+                    "level": {
+                        "$ref": "#/components/schemas/AlertLevel"
+                    },
+                    "level_str": {
+                        "type": "string",
+                        "title": "Level Str",
+                        "default": ""
+                    },
+                    "message": {
+                        "type": "string",
+                        "title": "Message",
+                        "default": ""
+                    },
+                    "action_message": {
+                        "type": "string",
+                        "title": "Action Message",
+                        "default": ""
+                    },
+                    "timestamp": {
+                        "type": "string",
+                        "format": "date-time",
+                        "title": "Timestamp"
+                    }
+                },
+                "type": "object",
+                "title": "AlertResponse"
+            },
+            "BolusDeliverResponse": {
+                "properties": {
+                    "status": {
+                        "type": "string",
+                        "title": "Status"
+                    },
+                    "message": {
+                        "type": "string",
+                        "title": "Message"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "status",
+                    "message"
+                ],
+                "title": "BolusDeliverResponse"
+            },
+            "BolusStatus": {
+                "type": "string",
+                "enum": [
+                    "pump_off",
+                    "limit_check",
+                    "allowed",
+                    "with_warning",
+                    "suspended",
+                    "blocked"
+                ],
+                "title": "BolusStatus"
+            },
+            "GlucoseLevel": {
+                "type": "string",
+                "enum": [
+                    "normal",
+                    "low",
+                    "high"
+                ],
+                "title": "GlucoseLevel"
+            },
+            "HTTPValidationError": {
+                "properties": {
+                    "detail": {
+                        "items": {
+                            "$ref": "#/components/schemas/ValidationError"
+                        },
+                        "type": "array",
+                        "title": "Detail"
+                    }
+                },
+                "type": "object",
+                "title": "HTTPValidationError"
+            },
+            "PumpStateResponse": {
+                "properties": {
+                    "is_on": {
+                        "anyOf": [
+                            {
+                                "type": "boolean"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Is On"
+                    },
+                    "current_glucose_value": {
+                        "anyOf": [
+                            {
+                                "type": "number"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Current Glucose Value"
+                    },
+                    "glucose_level": {
+                        "anyOf": [
+                            {
+                                "$ref": "#/components/schemas/GlucoseLevel"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ]
+                    },
+                    "alert_level": {
+                        "anyOf": [
+                            {
+                                "$ref": "#/components/schemas/AlertLevel"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ]
+                    },
+                    "bolus_status": {
+                        "anyOf": [
+                            {
+                                "$ref": "#/components/schemas/BolusStatus"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ]
+                    },
+                    "basal_speed_pc": {
+                        "anyOf": [
+                            {
+                                "type": "integer"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Basal Speed Pc"
+                    },
+                    "manual_action_required": {
+                        "anyOf": [
+                            {
+                                "type": "boolean"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Manual Action Required"
+                    },
+                    "message": {
+                        "anyOf": [
+                            {
+                                "type": "string"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Message"
+                    },
+                    "action_message": {
+                        "anyOf": [
+                            {
+                                "type": "string"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Action Message"
+                    },
+                    "alerts_count": {
+                        "type": "integer",
+                        "title": "Alerts Count",
+                        "default": 0
+                    }
+                },
+                "type": "object",
+                "title": "PumpStateResponse"
+            },
+            "ResetBlockResponse": {
+                "properties": {
+                    "status": {
+                        "type": "string",
+                        "title": "Status"
+                    },
+                    "message": {
+                        "type": "string",
+                        "title": "Message"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "status",
+                    "message"
+                ],
+                "title": "ResetBlockResponse"
+            },
+            "ScenarioResponse": {
+                "properties": {
+                    "scenario_name": {
+                        "type": "string",
+                        "title": "Scenario Name"
+                    },
+                    "description": {
+                        "type": "string",
+                        "title": "Description"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "scenario_name",
+                    "description"
+                ],
+                "title": "ScenarioResponse"
+            },
+            "SettingsRange": {
+                "properties": {
+                    "min_level": {
+                        "type": "number",
+                        "title": "Min Level",
+                        "default": 2.0
+                    },
+                    "max_level": {
+                        "type": "number",
+                        "title": "Max Level",
+                        "default": 20.0
+                    },
+                    "min_basal": {
+                        "type": "integer",
+                        "title": "Min Basal",
+                        "default": 100
+                    },
+                    "max_basal": {
+                        "type": "integer",
+                        "title": "Max Basal",
+                        "default": 350
+                    }
+                },
+                "type": "object",
+                "title": "SettingsRange"
+            },
+            "SettingsRequest": {
+                "properties": {
+                    "low_critical_level": {
+                        "type": "number",
+                        "maximum": 20.0,
+                        "minimum": 2.0,
+                        "title": "Low Critical Level"
+                    },
+                    "low_warning_level": {
+                        "type": "number",
+                        "maximum": 20.0,
+                        "minimum": 2.0,
+                        "title": "Low Warning Level"
+                    },
+                    "low_notification_level": {
+                        "type": "number",
+                        "maximum": 20.0,
+                        "minimum": 2.0,
+                        "title": "Low Notification Level"
+                    },
+                    "high_notification_level": {
+                        "type": "number",
+                        "maximum": 20.0,
+                        "minimum": 2.0,
+                        "title": "High Notification Level"
+                    },
+                    "high_warning_level": {
+                        "type": "number",
+                        "maximum": 20.0,
+                        "minimum": 2.0,
+                        "title": "High Warning Level"
+                    },
+                    "high_critical_level": {
+                        "type": "number",
+                        "maximum": 20.0,
+                        "minimum": 2.0,
+                        "title": "High Critical Level"
+                    },
+                    "user_max_basal_limit": {
+                        "type": "integer",
+                        "maximum": 350.0,
+                        "minimum": 100.0,
+                        "title": "User Max Basal Limit"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "low_critical_level",
+                    "low_warning_level",
+                    "low_notification_level",
+                    "high_notification_level",
+                    "high_warning_level",
+                    "high_critical_level",
+                    "user_max_basal_limit"
+                ],
+                "title": "SettingsRequest"
+            },
+            "SettingsResponse": {
+                "properties": {
+                    "low_critical_level": {
+                        "type": "number",
+                        "title": "Low Critical Level"
+                    },
+                    "low_warning_level": {
+                        "type": "number",
+                        "title": "Low Warning Level"
+                    },
+                    "low_notification_level": {
+                        "type": "number",
+                        "title": "Low Notification Level"
+                    },
+                    "high_notification_level": {
+                        "type": "number",
+                        "title": "High Notification Level"
+                    },
+                    "high_warning_level": {
+                        "type": "number",
+                        "title": "High Warning Level"
+                    },
+                    "high_critical_level": {
+                        "type": "number",
+                        "title": "High Critical Level"
+                    },
+                    "user_max_basal_limit": {
+                        "type": "integer",
+                        "title": "User Max Basal Limit"
+                    },
+                    "range": {
+                        "$ref": "#/components/schemas/SettingsRange"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "low_critical_level",
+                    "low_warning_level",
+                    "low_notification_level",
+                    "high_notification_level",
+                    "high_warning_level",
+                    "high_critical_level",
+                    "user_max_basal_limit"
+                ],
+                "title": "SettingsResponse"
+            },
+            "StartScenarioResponse": {
+                "properties": {
+                    "pump_id": {
+                        "type": "string",
+                        "title": "Pump Id"
+                    },
+                    "scenarios_name": {
+                        "type": "string",
+                        "title": "Scenarios Name"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "pump_id",
+                    "scenarios_name"
+                ],
+                "title": "StartScenarioResponse"
+            },
+            "StopScenarioResponse": {
+                "properties": {
+                    "pump_id": {
+                        "type": "string",
+                        "title": "Pump Id"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "pump_id"
+                ],
+                "title": "StopScenarioResponse"
+            },
+            "TelemetryRequest": {
+                "properties": {
+                    "glucose_value": {
+                        "type": "number",
+                        "title": "Glucose Value",
+                        "description": "Glucose value"
+                    },
+                    "glucose_unit": {
+                        "type": "string",
+                        "title": "Glucose Unit",
+                        "description": "Glucose unit"
+                    },
+                    "timestamp": {
+                        "type": "string",
+                        "format": "date-time",
+                        "title": "Timestamp",
+                        "description": "Timestamp"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "glucose_value",
+                    "glucose_unit",
+                    "timestamp"
+                ],
+                "title": "TelemetryRequest"
+            },
+            "TelemetryResponse": {
+                "properties": {
+                    "glucose_value": {
+                        "anyOf": [
+                            {
+                                "type": "number"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Glucose Value",
+                        "description": "Glucose value"
+                    },
+                    "glucose_unit": {
+                        "anyOf": [
+                            {
+                                "type": "string"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Glucose Unit",
+                        "description": "Glucose unit"
+                    },
+                    "timestamp": {
+                        "anyOf": [
+                            {
+                                "type": "string",
+                                "format": "date-time"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Timestamp",
+                        "description": "Timestamp"
+                    }
+                },
+                "type": "object",
+                "title": "TelemetryResponse"
+            },
+            "ValidationError": {
+                "properties": {
+                    "loc": {
+                        "items": {
+                            "anyOf": [
+                                {
+                                    "type": "string"
+                                },
+                                {
+                                    "type": "integer"
+                                }
+                            ]
+                        },
+                        "type": "array",
+                        "title": "Location"
+                    },
+                    "msg": {
+                        "type": "string",
+                        "title": "Message"
+                    },
+                    "type": {
+                        "type": "string",
+                        "title": "Error Type"
+                    },
+                    "input": {
+                        "title": "Input"
+                    },
+                    "ctx": {
+                        "type": "object",
+                        "title": "Context"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "loc",
+                    "msg",
+                    "type"
+                ],
+                "title": "ValidationError"
+            }
+        }
+    }
+}
