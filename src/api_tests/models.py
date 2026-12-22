@@ -68,3 +68,14 @@ class ValidationIssue(BaseModel):
 
 class HTTPValidationError(BaseModel):
     detail: list[ValidationIssue] | MISSING = MISSING
+
+
+class ResetStatus(StrEnum):
+    FAILED = "FAILED"
+    OK = "OK"
+
+
+class ResetResult(BaseModel):
+    # В OpenAPI status — строка. Конкретное значение проверяет сценарий.
+    status: str
+    message: str

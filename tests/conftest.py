@@ -6,10 +6,10 @@ from uuid import uuid4
 import allure
 import pytest
 
-from api_tests.checks import read_alerts
+from api_tests.checks import read_alerts, read_status
 from api_tests.client import PumpsClient
-from api_tests.constants import BLOCKING_GLUCOSE, WARNING_GLUCOSE
-from api_tests.models import AlertLevel
+from api_tests.constants import BLOCKING_GLUCOSE, NORMAL_GLUCOSE, WARNING_GLUCOSE
+from api_tests.models import AlertLevel, BolusStatus, GlucoseLevel
 from api_tests.telemetry import make_telemetry
 
 
@@ -49,3 +49,21 @@ def alerts_before_change(api_client, pump_id, two_alerts):
     if len(before) != 2 or {a.level for a in before} != {AlertLevel.WARNING, AlertLevel.CRITICAL}:
         pytest.fail(f"{pump_id}: для изменения нужны warning и critical, получено {before}")
     return before
+
+
+@pytest.fixture
+def blocked_pump(api_client, pump_id):
+    measure(api_client, pump_id, BLOCKING_GLUCOSE)
+    state = read_status(api_client.get_status(pump_id))
+    if state.bolus_status != BolusStatus.BLOCKED or state.manual_action_required is not True:
+        pytest.fail(f"{pump_id}: не удалось подготовить ручную блокировку, получено {state}")
+    return pump_id
+
+
+@pytest.fixture
+def recovered_pump(api_client, blocked_pump):
+    measure(api_client, blocked_pump, NORMAL_GLUCOSE)
+    state = read_status(api_client.get_status(blocked_pump))
+    if state.glucose_level != GlucoseLevel.NORMAL or state.manual_action_required is not True:
+        pytest.fail(f"{blocked_pump}: ожидалась нормальная глюкоза до ручного сброса, есть {state}")
+    return blocked_pump

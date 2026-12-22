@@ -49,3 +49,7 @@ class PumpsClient:
     @allure.step("POST /alerts/all без тела — помпа {pump_id}")
     def post_all_alerts(self, pump_id: str) -> Response:
         return self._request(HTTPMethod.POST, pump_id, "alerts/all")
+
+    @allure.step("POST /block/reset — помпа {pump_id}")
+    def reset_block(self, pump_id: str) -> Response:
+        return self._request(HTTPMethod.POST, pump_id, "block/reset")
